@@ -15,7 +15,7 @@ namespace BattleArena
     {
         public int    PlayerId { get; private set; }
         public string Nickname { get; private set; } = "Unknown";
-
+        public bool IsLoggedIn { get; private set; }
         // ── 위치 정보 (UDP로 갱신됨) ──
         public int X { get; set; }
         public int Y { get; set; }
@@ -100,8 +100,11 @@ namespace BattleArena
             await SendAsync(new WelcomePacket
             {
                 PlayerId = PlayerId,
-                Message  = $"{Nickname}님, 배틀아레나에 오신 것을 환영합니다!"
+                Message = $"{Nickname}님, 배틀아레나에 오신 것을 환영합니다!"
             });
+
+            if (!_isConnected) return;
+            IsLoggedIn = true;
 
             GameServer.Instance.Broadcast(new NoticePacket
             {
