@@ -153,7 +153,10 @@ namespace BattleArena
                 _udp = new Socket(AddressFamily.InterNetwork,
                                   SocketType.Dgram, ProtocolType.Udp);
 
-                _udpServer = new IPEndPoint(IPAddress.Parse(SERVER_IP), StudentConfig.UdpPort);
+                _udp.Bind(new IPEndPoint(IPAddress.Any, 0));
+
+                _udpServer = new IPEndPoint(
+                    IPAddress.Parse(SERVER_IP), StudentConfig.UdpPort);
 
                 _seq = 0;
                 _udpError = "";
